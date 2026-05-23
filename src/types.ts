@@ -155,5 +155,12 @@ export interface FoodAISuggestions {
     ingredientsNeeded: string[];
     easySteps: string[];
     energyFactor: string; // why it's good for fatigue
+    prepTime: string;
+    macronutrients?: {
+      protein: number;
+      fats: number;
+      carbs: number;
+      calories?: number;
+    };
   }[];
 }
