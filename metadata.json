@@ -1,6 +1,8 @@
 {
-  "name": "Energy & Comfort Food Guide",
-  "description": "An interactive, personalized decision assistant and pantry recipe creator for when you're tired, exhausted, or low on energy.",
+  "name": "Remix: Energy \u0026 Comfort Food Guide",
+  "description": "An interactive, personalized decision assistant and pantry recipe creator for when you\u0027re tired, exhausted, or low on energy.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
