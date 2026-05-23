@@ -64,7 +64,13 @@ app.post("/api/food/recommend", async (req, res) => {
           "Toast bread and spread a little butter or healthy fats.",
           "Assemble and eat immediately while warm."
         ],
-        energyFactor: "Rich in protein and Omega-3 fats to lift foggy mental exhaustion."
+        energyFactor: "Rich in protein and Omega-3 fats to lift foggy mental exhaustion.",
+        macronutrients: {
+          protein: 14,
+          fats: 11,
+          carbs: 24,
+          calories: 250
+        }
       },
       {
         title: "Lazy Sustained Energy Snack Plate",
@@ -75,7 +81,13 @@ app.post("/api/food/recommend", async (req, res) => {
           "Slice fruit on the side.",
           "Graze slowly to avoid a sudden insulin spike."
         ],
-        energyFactor: "Perfect balance of healthy fats, clean complex fibers, and minerals to soothe active physical fatigue."
+        energyFactor: "Perfect balance of healthy fats, clean complex fibers, and minerals to soothe active physical fatigue.",
+        macronutrients: {
+          protein: 9,
+          fats: 14,
+          carbs: 32,
+          calories: 280
+        }
       }
     ];
 
@@ -139,9 +151,20 @@ app.post("/api/food/recommend", async (req, res) => {
                   description: { type: Type.STRING, description: "Brief overview of what makes this cozy and easy." },
                   ingredientsNeeded: { type: Type.ARRAY, items: { type: Type.STRING }, description: "Specific easy ingredients needed." },
                   easySteps: { type: Type.ARRAY, items: { type: Type.STRING }, description: "Super simple, short steps." },
-                  energyFactor: { type: Type.STRING, description: "The fatigue-fighting secret in this meal." }
+                  energyFactor: { type: Type.STRING, description: "The fatigue-fighting secret in this meal." },
+                  macronutrients: {
+                    type: Type.OBJECT,
+                    description: "Estimated carbohydrate, protein, fats, and calories counts.",
+                    properties: {
+                      protein: { type: Type.INTEGER, description: "Estimated grams of protein." },
+                      fats: { type: Type.INTEGER, description: "Estimated grams of fats." },
+                      carbs: { type: Type.INTEGER, description: "Estimated grams of carbohydrates." },
+                      calories: { type: Type.INTEGER, description: "Total calories." }
+                    },
+                    required: ["protein", "fats", "carbs", "calories"]
+                  }
                 },
-                required: ["title", "description", "ingredientsNeeded", "easySteps", "energyFactor"]
+                required: ["title", "description", "ingredientsNeeded", "easySteps", "energyFactor", "macronutrients"]
               }
             }
           },
