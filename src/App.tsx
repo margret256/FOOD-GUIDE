@@ -96,6 +96,7 @@ export default function App() {
               "Spoon over warm toast.",
             ],
             energyFactor: "B-Vitamins and amino acids quickly clear cognitive exhaustion.",
+            prepTime: "4 min",
           },
         ],
       };
@@ -128,17 +129,17 @@ export default function App() {
           })),
         }),
       });
-      const data = await response.json();
-      setChatMessages((prev) => [...prev, { role: "bot", text: data.reply }]);
-    } catch (err) {
-      console.error("Companion helper fail", err);
-      setChatMessages((prev) => [
-        ...prev,
-        {
-          role: "bot",
-          text: "I am always right here, my dear. If you are too tired to decide, just grab a cozy piece of bread with butter or some tea and close your eyes. Your safety is what matters most.",
-        },
-      ]);
+     const data = await response.json();
+       setChatMessages((prev: { role: "user" | "bot"; text: string }[]) => [...prev, { role: "bot", text: data.reply }]);
+     } catch (err) {
+       console.error("Companion helper fail", err);
+       setChatMessages((prev: { role: "user" | "bot"; text: string }[]) => [
+         ...prev,
+         {
+           role: "bot",
+           text: "I am always right here, my dear. If you are too tired to decide, just grab a cozy piece of bread with butter or some tea and close your eyes. Your safety is what matters most.",
+         },
+       ]);
     } finally {
       setIsChatLoading(false);
     }
@@ -302,6 +303,7 @@ export default function App() {
                 isFallback={isFallback}
                 onReset={handleReset}
                 fatigueLevel={fatigueLevel}
+                selectedIngredients={selectedIngredients}
               />
             </motion.div>
           )}
@@ -345,9 +347,9 @@ export default function App() {
             </div>
 
             {/* Chats Content List */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4" id="chat-messages-scroll-area">
-              {chatMessages.map((msg, idx) => {
-                const isUser = msg.role === "user";
+             <div className="flex-1 overflow-y-auto p-4 space-y-4" id="chat-messages-scroll-area">
+               {chatMessages.map((msg: { role: "user" | "bot"; text: string }, idx: number) => {
+                 const isUser = msg.role === "user";
                 return (
                   <div
                     key={idx}
